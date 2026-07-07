@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentence Architecture - Types of Sentences Review</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Light Mode Palette */
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f1f5f9;
+      --accent-color: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-light: #e0e7ff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      
+      --color-simple: #0284c7;
+      --color-simple-light: #e0f2fe;
+      --color-compound: #0d9488;
+      --color-compound-light: #ccfbf1;
+      --color-complex: #7c3aed;
+      --color-complex-light: #f3e8ff;
+      
+      --success-color: #10b981;
+      --success-light: #d1fae5;
+      --error-color: #ef4444;
+      --error-light: #fee2e2;
+      --warning-color: #f59e0b;
+      --warning-light: #fef3c7;
+      
+      --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --border-radius: 16px;
+      --transition-speed: 0.3s;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode Palette */
+      --bg-primary: #0b0f19;
+      --bg-secondary: #161b26;
+      --bg-tertiary: #1f2635;
+      --accent-color: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-light: #2e3456;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #2a3347;
+      
+      --color-simple: #38bdf8;
+      --color-simple-light: #0c4a6e;
+      --color-compound: #2dd4bf;
+      --color-compound-light: #115e59;
+      --color-complex: #a78bfa;
+      --color-complex-light: #581c87;
+      
+      --success-color: #34d399;
+      --success-light: #064e3b;
+      --error-color: #f87171;
+      --error-light: #7f1d1d;
+      --warning-color: #fbbf24;
+      --warning-light: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+      overflow-x: hidden;
+      padding-bottom: 60px;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* Container & Header */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+      transition: background-color var(--transition-speed), border-color var(--transition-speed);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, var(--accent-color), #818cf8);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--text-main);
+    }
+    
+    .logo-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+      display: block;
+      margin-top: -3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .action-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-speed);
+    }
+
+    .action-btn:hover {
+      background-color: var(--bg-tertiary);
+      border-color: var(--text-muted);
+      transform: scale(1.05);
+    }
+
+    .progress-bar-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--border-color);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-color), var(--color-compound), var(--color-complex));
+      transition: width 0.4s ease-out;
+    }
+
+    /* Main Grid & Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 30px 0;
+      background-color: var(--bg-secondary);
+      padding: 6px;
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+      overflow-x: auto;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 20px;
+      background: none;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all var(--transition-speed);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background-color: var(--bg-tertiary);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-color);
+      color: white;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    }
+
+    .tab-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Tab Content Transitions */
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Banner / Hero Section */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(124, 58, 237, 0.08));
+      border: 1px dashed var(--accent-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-text h1 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--accent-color), var(--color-complex));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-badge {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .hero-badge-icon {
+      font-size: 24px;
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .hero-badge-info div {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .hero-badge-info span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* THEORY TAB STYLING */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .theory-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-speed);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theory-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theory-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+    }
+
+    .theory-card.simple::before { background-color: var(--color-simple); }
+    .theory-card.compound::before { background-color: var(--color-compound); }
+    .theory-card.complex::before { background-color: var(--color-complex); }
+
+    .card-header-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .simple .card-header-badge { color: var(--color-simple); background-color: var(--color-simple-light); }
+    .compound .card-header-badge { color: var(--color-compound); background-color: var(--color-compound-light); }
+    .complex .card-header-badge { color: var(--color-complex); background-color: var(--color-complex-light); }
+
+    .theory-card h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .theory-card .definition {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .formula-block {
+      background-color: var(--bg-tertiary);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 13px;
+      margin-bottom: 16px;
+      border-left: 3px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .formula-block strong {
+      color: var(--accent-color);
+    }
+
+    .theory-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .examples-list {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .examples-list li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 14px;
+    }
+
+    .examples-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    /* Clause tags inside code/examples */
+    .clause-ic {
+      background-color: var(--color-simple-light);
+      color: var(--color-simple);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    
+    [data-theme="dark"] .clause-ic { color: #38bdf8; }
+
+    .clause-dc {
+      background-color: var(--color-complex-light);
+      color: var(--color-complex);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .conjunction-badge {
+      background-color: var(--warning-light);
+      color: var(--warning-color);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Reference Table */
+    .ref-table-container {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      margin-top: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ref-table-container h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .ref-group {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      background-color: var(--bg-primary);
+    }
+
+    .ref-group-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--accent-color);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 6px;
+    }
+
+    .ref-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    
+    .ref-item:last-child {
+      border-bottom: none;
+    }
+
+    .ref-item strong {
+      color: var(--text-main);
+      font-family: monospace;
+      font-size: 14px;
+    }
+    .ref-item span {
+      color: var(--text-muted);
+    }
+
+    /* PRACTICE ACTIVITIES STYLING */
+    .activity-container {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 30px;
+    }
+
+    .activity-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 15px;
+      margin-bottom: 24px;
+    }
+
+    .activity-title h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .activity-title p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .question-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+
+    .q-badge {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    /* Quiz Card (Activity 1) */
+    .quiz-card {
+      padding: 10px 0;
+    }
+
+    .quiz-sentence {
+      font-size: 18px;
+      font-weight: 600;
+      background-color: var(--bg-tertiary);
+      border-left: 4px solid var(--accent-color);
+      padding: 20px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .options-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .option-btn {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 16px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-main);
+      transition: all var(--transition-speed);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(.disabled) {
+      background-color: var(--bg-tertiary);
+      border-color: var(--accent-color);
+      transform: translateY(-2px);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent-color);
+      background-color: var(--accent-light);
+      color: var(--accent-color);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success-color);
+      background-color: var(--success-light);
+      color: var(--success-color);
+    }
+
+    .option-btn.incorrect {
+      border-color: var(--error-color);
+      background-color: var(--error-light);
+      color: var(--error-color);
+    }
+
+    .option-btn.disabled {
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    .feedback-panel {
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      display: none;
+      animation: slideDown 0.3s ease-out;
+    }
+
+    .feedback-panel.correct {
+      display: block;
+      background-color: var(--success-light);
+      border-left: 4px solid var(--success-color);
+      color: var(--success-color);
+    }
+
+    .feedback-panel.incorrect {
+      display: block;
+      background-color: var(--error-light);
+      border-left: 4px solid var(--error-color);
+      color: var(--error-color);
+    }
+
+    .feedback-panel-header {
+      font-weight: 700;
+      font-family: var(--font-display);
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .feedback-panel-body {
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons Footer */
+    .activity-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition-speed);
+      border: none;
+    }
+
+    .btn-secondary {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-tertiary);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-color);
+      border: 1px solid var(--accent-color);
+      color: white;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Activity 2 - Connect Dropdowns */
+    .inline-select {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--accent-color);
+      padding: 4px 10px;
+      margin: 0 5px;
+      cursor: pointer;
+      font-size: 15px;
+      outline: none;
+      transition: all var(--transition-speed);
+    }
+    
+    .inline-select:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 2px var(--accent-light);
+    }
+    
+    .inline-select.correct {
+      border-color: var(--success-color);
+      background-color: var(--success-light);
+      color: var(--success-color);
+    }
+
+    .inline-select.incorrect {
+      border-color: var(--error-color);
+      background-color: var(--error-light);
+      color: var(--error-color);
+    }
+
+    .connect-sentence-card {
+      font-size: 17px;
+      line-height: 2;
+      padding: 24px;
+      background-color: var(--bg-primary);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 24px;
+    }
+
+    /* Activity 3 - Writing Layout */
+    .writing-prompt {
+      background-color: var(--bg-tertiary);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .prompt-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .prompt-sentence {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prompt-sentence span {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .prompt-instruction {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--warning-color);
+      background-color: var(--warning-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .writing-input-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .writing-textarea {
+      width: 100%;
+      height: 100px;
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      outline: none;
+      resize: none;
+      transition: all var(--transition-speed);
+    }
+
+    .writing-textarea:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+    
+    .writing-textarea.correct {
+      border-color: var(--success-color);
+    }
+    .writing-textarea.incorrect {
+      border-color: var(--error-color);
+    }
+
+    .feedback-checker-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .checker-pill {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      transition: all var(--transition-speed);
+    }
+
+    .checker-pill.passed {
+      background-color: var(--success-light);
+      border-color: var(--success-color);
+      color: var(--success-color);
+    }
+    
+    .writing-model-answer {
+      background-color: var(--accent-light);
+      border: 1px solid var(--accent-color);
+      color: var(--accent-color);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      display: none;
+      animation: fadeIn 0.4s;
+    }
+
+    .writing-model-answer.visible {
+      display: block;
+    }
+    
+    .writing-model-answer-title {
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .writing-model-answer-text {
+      font-size: 15px;
+      font-style: italic;
+      color: var(--text-main);
+    }
+
+    /* MASTERY REPORT STYLING */
+    .report-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      max-width: 600px;
+      margin: 30px auto;
+    }
+
+    .trophy-container {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(217, 119, 6, 0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .trophy-container svg {
+      width: 50px;
+      height: 50px;
+      fill: white;
+    }
+
+    .report-card h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .report-card p {
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border-color);
+      padding: 16px;
+      border-radius: 12px;
+      background-color: var(--bg-primary);
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent-color);
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .certificate-form {
+      margin-top: 20px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
+      text-align: left;
+    }
+
+    .certificate-form label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--accent-color);
+    }
+
+    /* Print/Certificate modal styling */
+    .certificate-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(15, 23, 42, 0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .certificate-modal.active {
+      display: flex;
+    }
+
+    .cert-content {
+      background-color: #fcfbf7;
+      color: #2b2b2a;
+      width: 100%;
+      max-width: 800px;
+      border: 15px double #c5a880;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      position: relative;
+      background-image: radial-gradient(circle, rgba(238,235,225,0.3) 10%, transparent 11%),
+                        radial-gradient(circle, rgba(238,235,225,0.3) 10%, transparent 11%);
+      background-size: 10px 10px;
+      background-position: 0 0, 5px 5px;
+    }
+
+    .cert-seal {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, #ffd700 0%, #d4af37 60%, #b8860b 100%);
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px dashed #fff;
+    }
+
+    .cert-seal-text {
+      color: #fff;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.1;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .cert-title {
+      font-family: 'Outfit', serif;
+      font-size: 32px;
+      font-weight: bold;
+      color: #8b6e4e;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 24px;
+      letter-spacing: 0.1em;
+    }
+
+    .cert-presented {
+      text-align: center;
+      font-size: 15px;
+      font-style: italic;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    .cert-name {
+      text-align: center;
+      font-size: 36px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: #1e293b;
+      border-bottom: 2px solid #c5a880;
+      display: inline-block;
+      min-width: 300px;
+      margin: 0 auto 20px;
+      padding-bottom: 8px;
+    }
+    
+    .cert-name-wrapper {
+      text-align: center;
+    }
+
+    .cert-body {
+      text-align: center;
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      max-width: 550px;
+      margin: 0 auto 30px;
+    }
+
+    .cert-signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding: 0 40px;
+    }
+
+    .cert-sig-line {
+      border-top: 1px solid #c5a880;
+      width: 180px;
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+      padding-top: 6px;
+    }
+    
+    .cert-sig-font {
+      font-family: 'Outfit', cursive;
+      font-size: 16px;
+      font-style: italic;
+      margin-bottom: 4px;
+      color: #475569;
+    }
+
+    .cert-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    /* Print helper class */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .certificate-modal, .certificate-modal * {
+        visibility: visible;
+      }
+      .certificate-modal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: none;
+        padding: 0;
+      }
+      .cert-actions {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Header -->
+  <header>
+    <div class="container header-content">
+      <a href="#" class="logo">
+        <div class="logo-icon">S</div>
+        <div>
+          <div class="logo-text">Sentence Architecture</div>
+          <div class="logo-subtitle">Types of Sentences Review</div>
+        </div>
+      </a>
+      
+      <div class="header-actions">
+        <!-- Sound Effect Toggle -->
+        <button class="action-btn" id="sound-btn" title="Bật/Tắt âm thanh">
+          <svg viewBox="0 0 24 24" id="sound-icon-on" style="width: 20px; height: 20px;"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          <svg viewBox="0 0 24 24" id="sound-icon-off" style="width: 20px; height: 20px; display: none;"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="action-btn" id="theme-btn" title="Chuyển chế độ Sáng/Tối">
+          <svg viewBox="0 0 24 24" id="theme-icon-dark" style="width: 20px; height: 20px;"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+          <svg viewBox="0 0 24 24" id="theme-icon-light" style="width: 20px; height: 20px; display: none;"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41zm-12.37 12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41z"/></svg>
+        </button>
+      </div>
+      
+      <!-- Progress Bar Tracker -->
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="main-progress"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Section -->
+  <main class="container">
+    <div class="hero-banner">
+      <div class="hero-text">
+        <h1>Xây Dựng Cấu Trúc Câu (Sentence Architecture)</h1>
+        <p>Học lý thuyết và hoàn thành 3 thử thách tương tác để làm chủ cấu trúc câu tiếng Anh B1+!</p>
+      </div>
+      <div class="hero-badge">
+        <span class="hero-badge-icon">⚡</span>
+        <div class="hero-badge-info">
+          <div id="stats-xp">0 XP</div>
+          <span>Cấp độ: Người học</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('theory')">
+        <svg viewBox="0 0 24 24"><path d="M12 11.55C9.64 9.35 6.48 8 3 8v11c3.48 0 6.64 1.35 9 3.55 2.36-2.2 5.52-3.55 9-3.55V8c-3.48 0-6.64 1.35-9 3.55zM12 2C9.5 2 7 3.5 7 6s2.5 4 5 4 5-1.5 5-4-2.5-4-5-4z"/></svg>
+        1. Học Lý Thuyết
+      </button>
+      <button class="tab-btn" onclick="switchTab('activity1')">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        2. Thử Thách Nhận Diện
+      </button>
+      <button class="tab-btn" onclick="switchTab('activity2')">
+        <svg viewBox="0 0 24 24"><path d="M19 15v4H5v-4h14m1-2H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        3. Ghép Liên Từ
+      </button>
+      <button class="tab-btn" onclick="switchTab('activity3')">
+        <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+        4. Vận Dụng Viết Câu
+      </button>
+      <button class="tab-btn" onclick="switchTab('report')">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm0 8H7v-2h10v2z"/></svg>
+        5. Chứng Chỉ & Điểm số
+      </button>
+    </nav>
+
+    <!-- ================= THEORY TAB ================= -->
+    <div id="theory" class="tab-content active">
+      <div class="theory-grid">
+        <!-- Simple Sentence -->
+        <div class="theory-card simple">
+          <span class="card-header-badge">Cơ Bản</span>
+          <h2>1. Simple Sentence (Câu Đơn)</h2>
+          <p class="definition">Là câu chỉ gồm <strong>một mệnh đề độc lập (Independent Clause)</strong>, diễn đạt một ý trọn vẹn.</p>
+          
+          <div class="formula-block">
+            <strong>Cấu trúc:</strong> [Subject + Verb...] = 1 Mệnh đề độc lập
+          </div>
+          
+          <div class="theory-section-title">✨ Ví dụ minh họa:</div>
+          <ul class="examples-list">
+            <li><span class="clause-ic">She</span> likes coffee.</li>
+            <li><span class="clause-ic">Emotions</span> change our actions.</li>
+            <li><span class="clause-ic">We</span> feel happy, sad, mad, or scared. (Chủ ngữ đơn + Vị ngữ liệt kê)</li>
+          </ul>
+        </div>
+
+        <!-- Compound Sentence -->
+        <div class="theory-card compound">
+          <span class="card-header-badge">Trung Cấp</span>
+          <h2>2. Compound Sentence (Câu Ghép)</h2>
+          <p class="definition">Là câu gồm <strong>hai hay nhiều mệnh đề độc lập</strong> liên kết với nhau bằng liên từ (coordinating conjunction) hoặc dấu chấm phẩy.</p>
+          
+          <div class="formula-block" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+            <div><strong>Cách 1:</strong> Mệnh đề 1 <strong>, + FANBOYS</strong> + Mệnh đề 2</div>
+            <div><strong>Cách 2:</strong> Mệnh đề 1 <strong>;</strong> + Mệnh đề 2</div>
+            <div><strong>Cách 3:</strong> Mệnh đề 1 <strong>; + Trạng từ liên kết,</strong> + Mệnh đề 2</div>
+          </div>
+          
+          <div class="theory-section-title">✨ Ví dụ minh họa:</div>
+          <ul class="examples-list">
+            <li><span class="clause-ic">She is a singer</span><span class="conjunction-badge">, and</span> <span class="clause-ic">she plays the piano</span>.</li>
+            <li><span class="clause-ic">I wanted to go out</span>; <span class="conjunction-badge">however,</span> <span class="clause-ic">it started raining</span>.</li>
+            <li><span class="clause-ic">You must leave now</span>; <span class="conjunction-badge">otherwise,</span> <span class="clause-ic">you will be late</span>.</li>
+          </ul>
+        </div>
+
+        <!-- Complex Sentence -->
+        <div class="theory-card complex">
+          <span class="card-header-badge">Nâng Cao</span>
+          <h2>3. Complex Sentence (Câu Phức)</h2>
+          <p class="definition">Là câu gồm <strong>một mệnh đề độc lập</strong> kết hợp với ít nhất <strong>một mệnh đề phụ thuộc (Dependent Clause)</strong>.</p>
+          
+          <div class="formula-block" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+            <div><strong>Vị trí 1:</strong> Liên từ + <span class="clause-dc">Mệnh đề phụ thuộc</span> <strong>,</strong> + <span class="clause-ic">Mệnh đề chính</span></div>
+            <div><strong>Vị trí 2:</strong> <span class="clause-ic">Mệnh đề chính</span> + Liên từ + <span class="clause-dc">Mệnh đề phụ thuộc</span></div>
+          </div>
+          
+          <div class="theory-section-title">✨ Ví dụ minh họa:</div>
+          <ul class="examples-list">
+            <li><span class="conjunction-badge">Because</span> <span class="clause-dc">it was raining</span>, <span class="clause-ic">we stayed inside</span>.</li>
+            <li><span class="clause-ic">She left early</span>, <span class="conjunction-badge">although</span> <span class="clause-dc">she was enjoying the party</span>.</li>
+            <li><span class="conjunction-badge">As soon as</span> <span class="clause-dc">he woke up</span>, <span class="clause-ic">he checked his phone</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Reference Tables for Conjunctions -->
+      <div class="ref-table-container">
+        <h3>📚 Bảng tra cứu từ nối & trạng từ liên kết (Conjunctions & Conj. Adverbs)</h3>
+        <div class="ref-grid">
+          <!-- FANBOYS Group -->
+          <div class="ref-group">
+            <div class="ref-group-title">FANBOYS (Liên từ phối hợp trong câu ghép)</div>
+            <div class="ref-item"><strong>for</strong> <span>Giải thích (bởi vì)</span></div>
+            <div class="ref-item"><strong>and</strong> <span>Thêm thông tin (và)</span></div>
+            <div class="ref-item"><strong>nor</strong> <span>Thêm thông tin phủ định (cũng không)</span></div>
+            <div class="ref-item"><strong>but</strong> <span>Mâu thuẫn, tương phản (nhưng)</span></div>
+            <div class="ref-item"><strong>or</strong> <span>Sự lựa chọn (hoặc)</span></div>
+            <div class="ref-item"><strong>yet</strong> <span>Tương phản (tuy nhiên / thế mà)</span></div>
+            <div class="ref-item"><strong>so</strong> <span>Kết quả (cho nên)</span></div>
+          </div>
+
+          <!-- Conjunctive Adverbs Group -->
+          <div class="ref-group">
+            <div class="ref-group-title">Conjunctive Adverbs (Trạng từ liên kết câu ghép)</div>
+            <div class="ref-item"><strong>therefore / as a result</strong> <span>Kết quả (do đó, kết quả là)</span></div>
+            <div class="ref-item"><strong>however / still</strong> <span>Tương phản (tuy nhiên, mặc dù vậy)</span></div>
+            <div class="ref-item"><strong>moreover / also</strong> <span>Bổ sung (hơn nữa, ngoài ra)</span></div>
+            <div class="ref-item"><strong>similarly / likewise</strong> <span>Tương tự (tương tự như vậy)</span></div>
+            <div class="ref-item"><strong>otherwise / instead</strong> <span>Lựa chọn khác (nếu không thì, thay vì)</span></div>
+            <div class="ref-item"><strong>in fact / for example</strong> <span>Minh họa (thực tế là, ví dụ)</span></div>
+          </div>
+
+          <!-- Subordinating Conjunctions Group -->
+          <div class="ref-group">
+            <div class="ref-group-title">Subordinating Conjunctions (Liên từ phụ thuộc câu phức)</div>
+            <div class="ref-item"><strong>because / since / as</strong> <span>Nguyên nhân (vì)</span></div>
+            <div class="ref-item"><strong>although / even though / while</strong> <span>Nhượng bộ, tương phản (mặc dù)</span></div>
+            <div class="ref-item"><strong>when / after / as soon as</strong> <span>Thời gian (khi, sau khi, ngay khi)</span></div>
+            <div class="ref-item"><strong>if / unless / provided that</strong> <span>Điều kiện (nếu, trừ khi, miễn là)</span></div>
+            <div class="ref-item"><strong>so that / in order that</strong> <span>Mục đích (để mà)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ACTIVITY 1: IDENTIFY ================= -->
+    <div id="activity1" class="tab-content">
+      <div class="activity-container">
+        <div class="activity-header">
+          <div class="activity-title">
+            <h2>Hoạt Động 1: Nhận Diện Cấu Trúc Câu</h2>
+            <p>Đọc câu dưới đây và xác định xem đó là Câu Đơn (Simple), Câu Ghép (Compound) hay Câu Phức (Complex).</p>
+          </div>
+          <div class="question-nav">
+            <span class="q-badge" id="act1-progress">Câu 1/10</span>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-sentence" id="act1-sentence">
+            Emotions change our actions.
+          </div>
+          
+          <div class="options-grid">
+            <button class="option-btn" onclick="selectAct1Option('Simple')">
+              <span class="logo-icon" style="width:24px; height:24px; font-size:12px; background:var(--color-simple)">S</span>
+              Simple Sentence
+            </button>
+            <button class="option-btn" onclick="selectAct1Option('Compound')">
+              <span class="logo-icon" style="width:24px; height:24px; font-size:12px; background:var(--color-compound)">C</span>
+              Compound Sentence
+            </button>
+            <button class="option-btn" onclick="selectAct1Option('Complex')">
+              <span class="logo-icon" style="width:24px; height:24px; font-size:12px; background:var(--color-complex)">Cx</span>
+              Complex Sentence
+            </button>
+          </div>
+
+          <div class="feedback-panel" id="act1-feedback">
+            <div class="feedback-panel-header" id="act1-feedback-title">Chính xác!</div>
+            <div class="feedback-panel-body" id="act1-feedback-desc">Giải thích chi tiết cho câu hỏi.</div>
+          </div>
+        </div>
+
+        <div class="activity-footer">
+          <button class="btn btn-secondary" id="act1-prev-btn" onclick="navigateAct1(-1)" disabled>Quay lại</button>
+          <button class="btn btn-primary" id="act1-next-btn" onclick="navigateAct1(1)">Câu tiếp theo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ACTIVITY 2: CONNECT ================= -->
+    <div id="activity2" class="tab-content">
+      <div class="activity-container">
+        <div class="activity-header">
+          <div class="activity-title">
+            <h2>Hoạt Động 2: Ghép Câu & Lựa Chọn Liên Từ</h2>
+            <p>Chọn liên từ hoặc trạng từ liên kết phù hợp nhất để hoàn thành các câu ghép/phức bên dưới.</p>
+          </div>
+          <div class="question-nav">
+            <span class="q-badge" id="act2-progress">Câu 1/10</span>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="connect-sentence-card" id="act2-sentence-container">
+            <!-- Dynamically populated sentence with select elements -->
+          </div>
+
+          <div class="feedback-panel" id="act2-feedback">
+            <div class="feedback-panel-header" id="act2-feedback-title">Chính xác!</div>
+            <div class="feedback-panel-body" id="act2-feedback-desc">Giải thích chi tiết.</div>
+          </div>
+        </div>
+
+        <div class="activity-footer">
+          <button class="btn btn-secondary" id="act2-prev-btn" onclick="navigateAct2(-1)" disabled>Quay lại</button>
+          <button class="btn btn-primary" id="act2-next-btn" onclick="submitOrNextAct2()">Kiểm tra</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ACTIVITY 3: WRITING ================= -->
+    <div id="activity3" class="tab-content">
+      <div class="activity-container">
+        <div class="activity-header">
+          <div class="activity-title">
+            <h2>Hoạt Động 3: Viết Câu Luyện Tập</h2>
+            <p>Viết lại hoặc kết hợp các câu đơn dưới đây thành câu ghép hoặc câu phức theo yêu cầu sử dụng từ nối cho sẵn.</p>
+          </div>
+          <div class="question-nav">
+            <span class="q-badge" id="act3-progress">Câu 1/5</span>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="writing-prompt">
+            <div class="prompt-pair">
+              <div class="prompt-sentence">
+                <span>Câu đơn 1</span>
+                <span id="act3-s1">The traffic was heavy.</span>
+              </div>
+              <div class="prompt-sentence">
+                <span>Câu đơn 2</span>
+                <span id="act3-s2">We arrived on time.</span>
+              </div>
+            </div>
+            <div>
+              Yêu cầu kết hợp sử dụng: <span class="prompt-instruction" id="act3-req">although</span>
+            </div>
+          </div>
+
+          <div class="writing-input-wrapper">
+            <textarea class="writing-textarea" id="act3-textarea" placeholder="Nhập câu trả lời của bạn ở đây... (Chú ý viết hoa đầu câu, dấu câu và chính tả)" oninput="evaluateWritingRealtime()"></textarea>
+          </div>
+
+          <!-- Realtime checkers -->
+          <div class="feedback-checker-list">
+            <div class="checker-pill" id="check-cap">
+              <span>●</span> Viết hoa chữ cái đầu câu
+            </div>
+            <div class="checker-pill" id="check-term">
+              <span>●</span> Kết thúc bằng dấu câu (.)
+            </div>
+            <div class="checker-pill" id="check-keyword">
+              <span>●</span> Sử dụng từ khóa bắt buộc
+            </div>
+            <div class="checker-pill" id="check-comma" style="display: none;">
+              <span>●</span> Dấu phẩy ngăn cách các vế câu
+            </div>
+          </div>
+
+          <!-- Model Answers Panel -->
+          <div class="writing-model-answer" id="act3-model-panel">
+            <div class="writing-model-answer-title">💡 Gợi ý các cách viết chính xác:</div>
+            <div class="writing-model-answer-text" id="act3-model-text">
+              - Although the traffic was heavy, we arrived on time.<br>
+              - We arrived on time although the traffic was heavy.
+            </div>
+          </div>
+
+          <div class="feedback-panel" id="act3-feedback">
+            <div class="feedback-panel-header" id="act3-feedback-title">Kết quả kiểm tra</div>
+            <div class="feedback-panel-body" id="act3-feedback-desc">Nhấp nút Kiểm Tra để xem đánh giá.</div>
+          </div>
+        </div>
+
+        <div class="activity-footer">
+          <button class="btn btn-secondary" id="act3-prev-btn" onclick="navigateAct3(-1)" disabled>Quay lại</button>
+          <button class="btn btn-primary" id="act3-next-btn" onclick="submitOrNextAct3()">Kiểm tra</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= REPORT TAB ================= -->
+    <div id="report" class="tab-content">
+      <div class="report-card">
+        <div class="trophy-container">
+          <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v3c0 2.24 1.58 4.1 3.74 4.54C8.42 12.8 10 14.7 10 17v2H8c-1.1 0-2 .9-2 2v1h12v-1c0-1.1-.9-2-2-2h-2v-2c0-2.3 1.58-4.2 4.26-5.46C20.42 11.1 22 9.24 22 7V4c0-1.1-.9-2-2-2zm-14 5V4h2v3c0 .82-.32 1.58-.85 2.15C4.47 8.65 4 7.89 4 7zm16 0c0 .89-.47 1.65-1.15 2.15C18.32 8.58 18 7.82 18 7V4h2v3z"/></svg>
+        </div>
+        <h2 id="report-title">Chúc mừng bạn!</h2>
+        <p id="report-description">Bạn đã hoàn thành toàn bộ khóa ôn tập và thực hành về các loại câu.</p>
+        
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="stats-total-score">0/25</div>
+            <div class="stat-lbl">Tổng Điểm</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stats-accuracy">0%</div>
+            <div class="stat-lbl">Độ Chính Xác</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stats-completed">0/3</div>
+            <div class="stat-lbl">Thử Thách</div>
+          </div>
+        </div>
+
+        <!-- Certificate generation section -->
+        <div class="certificate-form">
+          <label for="student-name">Tạo Chứng Chỉ Vinh Danh</label>
+          <input type="text" id="student-name" class="input-field" placeholder="Nhập họ và tên học sinh..." maxlength="40">
+          <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="generateCertificate()">
+            🎖️ Tải / Xem Chứng Chỉ Học Tập
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Certificate modal -->
+  <div class="certificate-modal" id="cert-modal" onclick="closeCertModal(event)">
+    <div class="cert-content" onclick="event.stopPropagation()">
+      <div class="cert-title">CHỨNG CHỈ HOÀN THÀNH</div>
+      <div class="cert-presented">Chứng nhận này được trao tặng cho</div>
+      <div class="cert-name-wrapper">
+        <div class="cert-name" id="cert-student-name">NGUYỄN VĂN A</div>
+      </div>
+      <div class="cert-body">
+        Đã hoàn thành xuất sắc chương trình ôn tập và luyện tập chuyên sâu <br>
+        <strong>CẤU TRÚC VÀ CÁC LOẠI CÂU TIẾNG ANH (TYPES OF SENTENCES)</strong> <br>
+        đạt độ chính xác cao trong các hoạt động nhận diện và vận dụng thực hành.
+      </div>
+      <div class="cert-signatures">
+        <div>
+          <div class="cert-sig-font" id="cert-date">July 7, 2026</div>
+          <div class="cert-sig-line">Ngày Cấp</div>
+        </div>
+        <div>
+          <div class="cert-sig-font">Sentence Coach</div>
+          <div class="cert-sig-line">Giảng Viên Phụ Trách</div>
+        </div>
+      </div>
+      <div class="cert-seal">
+        <div class="cert-seal-text">Gia Việt<br>EFL</div>
+      </div>
+      <div class="cert-actions">
+        <button class="btn btn-secondary" onclick="closeCertModal(null)">Đóng</button>
+        <button class="btn btn-primary" onclick="window.print()">In Chứng Chỉ / Lưu PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================= SOUND EFFECT SYNTHESIZER =================
+    class SoundSynth {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      init() {
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+      }
+
+      playTone(freq, type, duration, startTimeOffset = 0) {
+        if (!this.enabled) return;
+        this.init();
+        
+        try {
+          const osc = this.ctx.createOscillator();
+          const gainNode = this.ctx.createGain();
+          
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + startTimeOffset);
+          
+          gainNode.gain.setValueAtTime(0.15, this.ctx.currentTime + startTimeOffset);
+          gainNode.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + startTimeOffset + duration);
+          
+          osc.connect(gainNode);
+          gainNode.connect(this.ctx.destination);
+          
+          osc.start(this.ctx.currentTime + startTimeOffset);
+          osc.stop(this.ctx.currentTime + startTimeOffset + duration);
+        } catch(e) {
+          console.warn("AudioContext error: ", e);
+        }
+      }
+
+      playSuccess() {
+        this.playTone(523.25, 'sine', 0.1, 0); // C5
+        this.playTone(659.25, 'sine', 0.15, 0.08); // E5
+        this.playTone(783.99, 'sine', 0.3, 0.16); // G5
+      }
+
+      playError() {
+        this.playTone(220, 'triangle', 0.15, 0); // A3
+        this.playTone(185, 'triangle', 0.25, 0.1); // F#3
+      }
+
+      playFanfare() {
+        const tempo = 0.12;
+        this.playTone(523.25, 'triangle', 0.15, 0 * tempo); // C5
+        this.playTone(523.25, 'triangle', 0.15, 1 * tempo); // C5
+        this.playTone(523.25, 'triangle', 0.15, 2 * tempo); // C5
+        this.playTone(659.25, 'triangle', 0.15, 3 * tempo); // E5
+        this.playTone(587.33, 'triangle', 0.15, 4 * tempo); // D5
+        this.playTone(659.25, 'triangle', 0.15, 5 * tempo); // E5
+        this.playTone(783.99, 'triangle', 0.4, 6 * tempo);  // G5
+      }
+    }
+
+    const synth = new SoundSynth();
+
+    // ================= DATA STRUCTURES =================
+    const ACT1_QUESTIONS = [
+      {
+        sentence: "Emotions change our actions.",
+        answer: "Simple",
+        explanation: "Mệnh đề duy nhất: 'Emotions' (S) + 'change' (V) + 'our actions' (O). Do đó đây là câu đơn (Simple sentence)."
+      },
+      {
+        sentence: "I studied hard for the exam; therefore, I got a good grade.",
+        answer: "Compound",
+        explanation: "Câu ghép (Compound sentence) chứa hai mệnh đề độc lập kết hợp bằng trạng từ liên kết 'therefore' và dấu chấm phẩy."
+      },
+      {
+        sentence: "Because it was raining, we stayed inside.",
+        answer: "Complex",
+        explanation: "Câu phức (Complex sentence) chứa mệnh đề chính 'we stayed inside' và mệnh đề phụ thuộc bắt đầu bằng liên từ phụ thuộc 'Because'."
+      },
+      {
+        sentence: "She is a talented singer, and she can play the piano.",
+        answer: "Compound",
+        explanation: "Câu ghép gồm hai mệnh đề độc lập nối với nhau bằng dấu phẩy và liên từ phối hợp 'and' (thuộc nhóm FANBOYS)."
+      },
+      {
+        sentence: "Although she was exhausted, she could not sleep.",
+        answer: "Complex",
+        explanation: "Câu phức gồm mệnh đề chính 'she could not sleep' và mệnh đề phụ thuộc bắt đầu bằng 'Although'."
+      },
+      {
+        sentence: "We decided not to drive; instead, we took the train.",
+        answer: "Compound",
+        explanation: "Hai mệnh đề độc lập được nối với nhau bằng trạng từ liên kết 'instead' và dấu chấm phẩy."
+      },
+      {
+        sentence: "Regular exercise improves health, but a balanced diet is also important.",
+        answer: "Compound",
+        explanation: "Hai mệnh đề độc lập nối với nhau bằng liên từ phối hợp 'but' có dấu phẩy đi trước."
+      },
+      {
+        sentence: "We feel happy, sad, mad, or scared.",
+        answer: "Simple",
+        explanation: "Mệnh đề đơn với chủ ngữ 'We' và động từ 'feel'. Phần còn lại chỉ là tính từ liệt kê làm bổ ngữ."
+      },
+      {
+        sentence: "As soon as the movie ended, we went straight home.",
+        answer: "Complex",
+        explanation: "Câu phức bắt đầu bằng mệnh đề phụ thuộc thời gian 'As soon as the movie ended', theo sau là mệnh đề chính độc lập."
+      },
+      {
+        sentence: "You should leave now; otherwise, you will miss the bus.",
+        answer: "Compound",
+        explanation: "Hai mệnh đề độc lập nối với nhau bằng trạng từ liên kết 'otherwise' chỉ điều kiện tương phản kèm dấu chấm phẩy và dấu phẩy."
+      }
+    ];
+
+    const ACT2_QUESTIONS = [
+      {
+        before: "The weather was terrible;",
+        options: ["however", "therefore", "moreover"],
+        after: ", we had a wonderful time at the park.",
+        correct: "however",
+        explanation: "Sử dụng trạng từ chỉ sự tương phản 'however' (tuy nhiên) vì thời tiết xấu nhưng chuyến đi vẫn vui vẻ."
+      },
+      {
+        before: "We couldn't play tennis",
+        options: ["although", "because", "unless"],
+        after: " it was raining heavily.",
+        correct: "because",
+        explanation: "Liên từ chỉ nguyên nhân 'because' (bởi vì) giải thích lý do không chơi được tennis."
+      },
+      {
+        before: "You must study hard,",
+        options: ["but", "or", "so"],
+        after: " you will fail the final exam.",
+        correct: "or",
+        explanation: "Liên từ phối hợp 'or' (hoặc là / nếu không thì) chỉ hậu quả nếu không học chăm chỉ."
+      },
+      {
+        before: "She enjoys reading novels;",
+        options: ["likewise", "instead", "otherwise"],
+        after: ", her brother loves reading comic books.",
+        correct: "likewise",
+        explanation: "Trạng từ liên kết 'likewise' (tương tự như vậy) thể hiện sự tương đồng trong sở thích đọc sách của hai anh em."
+      },
+      {
+        before: "",
+        options: ["As soon as", "Even though", "In order that"],
+        after: " he woke up, he checked his phone for messages.",
+        correct: "As soon as",
+        explanation: "Mệnh đề phụ thuộc chỉ thời gian 'As soon as' (ngay khi) chỉ hành động xảy ra tiếp nối ngay sau khi thức dậy."
+      },
+      {
+        before: "The hotel is cheap;",
+        options: ["moreover", "still", "otherwise"],
+        after: ", it is located right on the beach.",
+        correct: "moreover",
+        explanation: "Trạng từ liên kết 'moreover' (hơn nữa) dùng để bổ sung thông tin tích cực về khách sạn."
+      },
+      {
+        before: "They won the championship,",
+        options: ["yet", "for", "so"],
+        after: " they were not satisfied with their performance.",
+        correct: "yet",
+        explanation: "Liên từ phối hợp 'yet' (thế mà, vậy mà) biểu thị sự tương phản bất ngờ giữa việc vô địch và sự không hài lòng."
+      },
+      {
+        before: "We stayed indoors",
+        options: ["so that", "unless", "because"],
+        after: " we could avoid the heavy rain.",
+        correct: "so that",
+        explanation: "Liên từ phụ thuộc chỉ mục đích 'so that' (để mà) làm rõ mục đích ở nhà tránh mưa."
+      },
+      {
+        before: "He didn't pass the driving test,",
+        options: ["for", "nor", "so"],
+        after: " did he try to take it again.",
+        correct: "nor",
+        explanation: "Liên từ 'nor' được dùng trong mệnh đề đảo ngữ khi bổ sung một phủ định khác (anh ấy cũng không thử thi lại)."
+      },
+      {
+        before: "You can go to the party",
+        options: ["provided that", "although", "because"],
+        after: " you finish your chores first.",
+        correct: "provided that",
+        explanation: "Cụm liên từ chỉ điều kiện 'provided that' (với điều kiện là / miễn là) cho phép đi chơi sau khi làm xong việc nhà."
+      }
+    ];
+
+    const ACT3_QUESTIONS = [
+      {
+        s1: "The traffic was heavy.",
+        s2: "We arrived on time.",
+        req: "although",
+        isComplex: true,
+        patterns: [
+          /^although\s+the\s+traffic\s+was\s+heavy\s*,\s*we\s+arrived\s+on\s+time\s*\.?$/i,
+          /^we\s+arrived\s+on\s+time\s+although\s+the\s+traffic\s+was\s+heavy\s*\.?$/i
+        ],
+        model: [
+          "Although the traffic was heavy, we arrived on time.",
+          "We arrived on time although the traffic was heavy."
+        ]
+      },
+      {
+        s1: "I wanted to go out.",
+        s2: "It started raining.",
+        req: "however",
+        isComplex: false,
+        patterns: [
+          /^i\s+wanted\s+to\s+go\s+out\s*;\s*however\s*,\s*it\s+started\s+raining\s*\.?$/i,
+          /^i\s+wanted\s+to\s+go\s+out\s*\.\s*however\s*,\s*it\s+started\s+raining\s*\.?$/i
+        ],
+        model: [
+          "I wanted to go out; however, it started raining.",
+          "I wanted to go out. However, it started raining."
+        ]
+      },
+      {
+        s1: "She is a talented singer.",
+        s2: "She can play the piano.",
+        req: "moreover",
+        isComplex: false,
+        patterns: [
+          /^she\s+is\s+a\s+talented\s+singer\s*;\s*moreover\s*,\s*she\s+can\s+play\s+the\s+piano\s*\.?$/i,
+          /^she\s+is\s+a\s+talented\s+singer\s*\.\s*moreover\s*,\s*she\s+can\s+play\s+the\s+piano\s*\.?$/i
+        ],
+        model: [
+          "She is a talented singer; moreover, she can play the piano.",
+          "She is a talented singer. Moreover, she can play the piano."
+        ]
+      },
+      {
+        s1: "We must leave now.",
+        s2: "We will be late.",
+        req: "otherwise",
+        isComplex: false,
+        patterns: [
+          /^we\s+must\s+leave\s+now\s*;\s*otherwise\s*,\s*we\s+will\s+be\s+late\s*\.?$/i,
+          /^we\s+must\s+leave\s+now\s*\.\s*otherwise\s*,\s*we\s+will\s+be\s+late\s*\.?$/i
+        ],
+        model: [
+          "We must leave now; otherwise, we will be late.",
+          "We must leave now. Otherwise, we will be late."
+        ]
+      },
+      {
+        s1: "He studied hard.",
+        s2: "He passed the exam.",
+        req: "so",
+        isComplex: false,
+        patterns: [
+          /^he\s+studied\s+hard\s*,\s*so\s+he\s+passed\s+the\s+exam\s*\.?$/i
+        ],
+        model: [
+          "He studied hard, so he passed the exam."
+        ]
+      }
+    ];
+
+    // ================= STATE MANAGEMENT =================
+    let state = {
+      xp: 0,
+      currentTab: 'theory',
+      
+      act1: {
+        index: 0,
+        userAnswers: Array(ACT1_QUESTIONS.length).fill(null),
+        submitted: Array(ACT1_QUESTIONS.length).fill(false)
+      },
+      
+      act2: {
+        index: 0,
+        userAnswers: Array(ACT2_QUESTIONS.length).fill(null),
+        submitted: Array(ACT2_QUESTIONS.length).fill(false)
+      },
+
+      act3: {
+        index: 0,
+        userAnswers: Array(ACT3_QUESTIONS.length).fill(''),
+        submitted: Array(ACT3_QUESTIONS.length).fill(false),
+        results: Array(ACT3_QUESTIONS.length).fill(null)
+      }
+    };
+
+    // ================= CORE NAVIGATION & SYSTEM SETUP =================
+    window.onload = function() {
+      // Light/Dark theme initialization
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeUI(savedTheme);
+
+      // Sound button setup
+      document.getElementById('sound-btn').onclick = function() {
+        synth.enabled = !synth.enabled;
+        document.getElementById('sound-icon-on').style.display = synth.enabled ? 'block' : 'none';
+        document.getElementById('sound-icon-off').style.display = synth.enabled ? 'none' : 'block';
+        if (synth.enabled) {
+          synth.playSuccess();
+        }
+      };
+
+      // Theme toggle setup
+      document.getElementById('theme-btn').onclick = function() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeUI(newTheme);
+      };
+
+      // Initialize UI for Activities
+      updateAct1UI();
+      updateAct2UI();
+      updateAct3UI();
+      updateProgress();
+    };
+
+    function updateThemeUI(theme) {
+      if (theme === 'dark') {
+        document.getElementById('theme-icon-dark').style.display = 'none';
+        document.getElementById('theme-icon-light').style.display = 'block';
+      } else {
+        document.getElementById('theme-icon-dark').style.display = 'block';
+        document.getElementById('theme-icon-light').style.display = 'none';
+      }
+    }
+
+    function switchTab(tabId) {
+      state.currentTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      
+      // Mark correct tab active
+      let targetIndex = ['theory', 'activity1', 'activity2', 'activity3', 'report'].indexOf(tabId);
+      if (targetIndex !== -1) {
+        document.querySelectorAll('.tab-btn')[targetIndex].classList.add('active');
+      }
+      document.getElementById(tabId).classList.add('active');
+      
+      // Update report stats when switching to report tab
+      if (tabId === 'report') {
+        updateReportUI();
+      }
+      
+      // Scroll to top of tab container
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    }
+
+    function addXP(amount) {
+      state.xp += amount;
+      document.getElementById('stats-xp').innerText = `${state.xp} XP`;
+    }
+
+    function updateProgress() {
+      // Calculate total steps completed
+      const totalActivitiesCount = ACT1_QUESTIONS.length + ACT2_QUESTIONS.length + ACT3_QUESTIONS.length;
+      let completedSteps = 0;
+      
+      state.act1.submitted.forEach(b => { if(b) completedSteps++ });
+      state.act2.submitted.forEach(b => { if(b) completedSteps++ });
+      state.act3.submitted.forEach(b => { if(b) completedSteps++ });
+      
+      const percent = Math.round((completedSteps / totalActivitiesCount) * 100);
+      document.getElementById('main-progress').style.width = `${percent}%`;
+    }
+
+    // ================= ACTIVITY 1 CODE =================
+    function updateAct1UI() {
+      const qIndex = state.act1.index;
+      const qData = ACT1_QUESTIONS[qIndex];
+      
+      document.getElementById('act1-progress').innerText = `Câu ${qIndex + 1}/${ACT1_QUESTIONS.length}`;
+      document.getElementById('act1-sentence').innerText = qData.sentence;
+      
+      const optionButtons = document.querySelectorAll('#activity1 .option-btn');
+      const submitted = state.act1.submitted[qIndex];
+      const selectedAns = state.act1.userAnswers[qIndex];
+      
+      optionButtons.forEach(btn => {
+        btn.classList.remove('selected', 'correct', 'incorrect', 'disabled');
+        const btnType = btn.innerText.includes("Simple") ? "Simple" : (btn.innerText.includes("Compound") ? "Compound" : "Complex");
+        
+        if (submitted) {
+          btn.classList.add('disabled');
+          if (btnType === qData.answer) {
+            btn.classList.add('correct');
+          } else if (btnType === selectedAns) {
+            btn.classList.add('incorrect');
+          }
+        } else {
+          if (btnType === selectedAns) {
+            btn.classList.add('selected');
+          }
+        }
+      });
+      
+      const feedbackPanel = document.getElementById('act1-feedback');
+      if (submitted) {
+        const correct = selectedAns === qData.answer;
+        feedbackPanel.className = `feedback-panel ${correct ? 'correct' : 'incorrect'}`;
+        document.getElementById('act1-feedback-title').innerText = correct ? "🎉 Chính Xác!" : "❌ Chưa Đúng!";
+        document.getElementById('act1-feedback-desc').innerText = qData.explanation;
+      } else {
+        feedbackPanel.style.display = 'none';
+      }
+      
+      // Update footer buttons
+      document.getElementById('act1-prev-btn').disabled = qIndex === 0;
+      
+      const nextBtn = document.getElementById('act1-next-btn');
+      if (qIndex === ACT1_QUESTIONS.length - 1) {
+        nextBtn.innerText = "Chuyển sang Hoạt Động 2";
+      } else {
+        nextBtn.innerText = "Câu tiếp theo";
+      }
+    }
+
+    function selectAct1Option(type) {
+      const qIndex = state.act1.index;
+      if (state.act1.submitted[qIndex]) return; // locked
+      
+      state.act1.userAnswers[qIndex] = type;
+      state.act1.submitted[qIndex] = true;
+      
+      const qData = ACT1_QUESTIONS[qIndex];
+      const isCorrect = type === qData.answer;
+      
+      if (isCorrect) {
+        addXP(50);
+        synth.playSuccess();
+      } else {
+        synth.playError();
+      }
+      
+      updateProgress();
+      updateAct1UI();
+    }
+
+    function navigateAct1(dir) {
+      state.act1.index += dir;
+      if (state.act1.index < 0) {
+        state.act1.index = 0;
+      } else if (state.act1.index >= ACT1_QUESTIONS.length) {
+        state.act1.index = ACT1_QUESTIONS.length - 1;
+        switchTab('activity2');
+        return;
+      }
+      updateAct1UI();
+    }
+
+    // ================= ACTIVITY 2 CODE =================
+    function updateAct2UI() {
+      const qIndex = state.act2.index;
+      const qData = ACT2_QUESTIONS[qIndex];
+      
+      document.getElementById('act2-progress').innerText = `Câu ${qIndex + 1}/${ACT2_QUESTIONS.length}`;
+      
+      // Generate inline select element
+      const container = document.getElementById('act2-sentence-container');
+      container.innerHTML = '';
+      
+      const submitted = state.act2.submitted[qIndex];
+      const userAns = state.act2.userAnswers[qIndex];
+      
+      let sentenceHtml = '';
+      if (qData.before) {
+        sentenceHtml += `${qData.before} `;
+      }
+      
+      // Build options dropdown
+      let disabledAttr = submitted ? 'disabled' : '';
+      let correctClass = '';
+      if (submitted) {
+        correctClass = userAns === qData.correct ? 'correct' : 'incorrect';
+      }
+      
+      sentenceHtml += `<select class="inline-select ${correctClass}" id="act2-dropdown" ${disabledAttr} onchange="selectAct2Option(this.value)">`;
+      sentenceHtml += `<option value="" disabled ${!userAns ? 'selected' : ''}>--- Chọn liên từ ---</option>`;
+      
+      qData.options.forEach(opt => {
+        let selectedAttr = userAns === opt ? 'selected' : '';
+        sentenceHtml += `<option value="${opt}" ${selectedAttr}>${opt}</option>`;
+      });
+      
+      sentenceHtml += `</select>`;
+      sentenceHtml += ` ${qData.after}`;
+      
+      container.innerHTML = sentenceHtml;
+      
+      // Feedback Panel
+      const feedbackPanel = document.getElementById('act2-feedback');
+      if (submitted) {
+        const correct = userAns === qData.correct;
+        feedbackPanel.className = `feedback-panel ${correct ? 'correct' : 'incorrect'}`;
+        document.getElementById('act2-feedback-title').innerText = correct ? "🎉 Chính Xác!" : "❌ Chưa Đúng!";
+        document.getElementById('act2-feedback-desc').innerText = qData.explanation;
+        
+        document.getElementById('act2-next-btn').innerText = qIndex === ACT2_QUESTIONS.length - 1 ? "Chuyển sang Hoạt Động 3" : "Câu tiếp theo";
+      } else {
+        feedbackPanel.style.display = 'none';
+        document.getElementById('act2-next-btn').innerText = "Kiểm tra";
+      }
+      
+      document.getElementById('act2-prev-btn').disabled = qIndex === 0;
+    }
+
+    function selectAct2Option(val) {
+      const qIndex = state.act2.index;
+      state.act2.userAnswers[qIndex] = val;
+    }
+
+    function submitOrNextAct2() {
+      const qIndex = state.act2.index;
+      const qData = ACT2_QUESTIONS[qIndex];
+      const userAns = state.act2.userAnswers[qIndex];
+      const submitted = state.act2.submitted[qIndex];
+      
+      if (!submitted) {
+        if (!userAns) {
+          alert("Vui lòng chọn một đáp án trước khi nhấn Kiểm Tra!");
+          return;
+        }
+        
+        state.act2.submitted[qIndex] = true;
+        const isCorrect = userAns === qData.correct;
+        
+        if (isCorrect) {
+          addXP(50);
+          synth.playSuccess();
+        } else {
+          synth.playError();
+        }
+        
+        updateProgress();
+        updateAct2UI();
+      } else {
+        // Navigate
+        state.act2.index += 1;
+        if (state.act2.index >= ACT2_QUESTIONS.length) {
+          state.act2.index = ACT2_QUESTIONS.length - 1;
+          switchTab('activity3');
+          return;
+        }
+        updateAct2UI();
+      }
+    }
+
+    function navigateAct2(dir) {
+      state.act2.index += dir;
+      if (state.act2.index < 0) state.act2.index = 0;
+      updateAct2UI();
+    }
+
+    // ================= ACTIVITY 3 CODE =================
+    function updateAct3UI() {
+      const qIndex = state.act3.index;
+      const qData = ACT3_QUESTIONS[qIndex];
+      
+      document.getElementById('act3-progress').innerText = `Câu ${qIndex + 1}/${ACT3_QUESTIONS.length}`;
+      document.getElementById('act3-s1').innerText = qData.s1;
+      document.getElementById('act3-s2').innerText = qData.s2;
+      document.getElementById('act3-req').innerText = qData.req;
+      
+      const textarea = document.getElementById('act3-textarea');
+      const submitted = state.act3.submitted[qIndex];
+      const isCorrect = state.act3.results[qIndex];
+      
+      textarea.value = state.act3.userAnswers[qIndex];
+      textarea.disabled = submitted;
+      
+      textarea.classList.remove('correct', 'incorrect');
+      if (submitted) {
+        textarea.classList.add(isCorrect ? 'correct' : 'incorrect');
+      }
+
+      // Show/Hide checkers
+      // Show comma checker only for complex starting with subordinator OR certain compound formats
+      const commaCheck = document.getElementById('check-comma');
+      if (qData.isComplex && qData.req !== 'so that' && qData.req !== 'because') {
+        commaCheck.style.display = 'flex';
+      } else {
+        commaCheck.style.display = 'none';
+      }
+      
+      evaluateWritingRealtime();
+      
+      // Model Answers & Feedback
+      const modelPanel = document.getElementById('act3-model-panel');
+      const feedbackPanel = document.getElementById('act3-feedback');
+      
+      if (submitted) {
+        modelPanel.classList.add('visible');
+        let textListHtml = qData.model.map(m => `- ${m}`).join('<br>');
+        document.getElementById('act3-model-text').innerHTML = textListHtml;
+        
+        feedbackPanel.className = `feedback-panel ${isCorrect ? 'correct' : 'incorrect'}`;
+        document.getElementById('act3-feedback-title').innerText = isCorrect ? "🎉 Câu Viết Hoàn Hảo!" : "❌ Có Thể Cải Thiện!";
+        document.getElementById('act3-feedback-desc').innerText = isCorrect 
+          ? "Tuyệt vời, câu viết của bạn hoàn toàn chính xác ngữ pháp và từ nối."
+          : "Xem gợi ý viết câu phía dưới để so sánh và sửa đổi cấu trúc của bạn.";
+          
+        document.getElementById('act3-next-btn').innerText = qIndex === ACT3_QUESTIONS.length - 1 ? "Xem kết quả chung cuộc" : "Câu tiếp theo";
+      } else {
+        modelPanel.classList.remove('visible');
+        feedbackPanel.style.display = 'none';
+        document.getElementById('act3-next-btn').innerText = "Kiểm tra";
+      }
+      
+      document.getElementById('act3-prev-btn').disabled = qIndex === 0;
+    }
+
+    function evaluateWritingRealtime() {
+      const qIndex = state.act3.index;
+      const qData = ACT3_QUESTIONS[qIndex];
+      const text = document.getElementById('act3-textarea').value.trim();
+      state.act3.userAnswers[qIndex] = document.getElementById('act3-textarea').value;
+      
+      // Capital letter check
+      const capCheck = document.getElementById('check-cap');
+      const isCapitalized = text.length > 0 && text[0] === text[0].toUpperCase() && /[A-Z]/.test(text[0]);
+      toggleCheckPill(capCheck, isCapitalized);
+      
+      // Terminal punctuation check
+      const termCheck = document.getElementById('check-term');
+      const hasTerminator = text.length > 0 && ['.', '!', '?'].includes(text[text.length - 1]);
+      toggleCheckPill(termCheck, hasTerminator);
+      
+      // Keyword usage check
+      const keywordCheck = document.getElementById('check-keyword');
+      const containsKeyword = text.toLowerCase().includes(qData.req.toLowerCase());
+      toggleCheckPill(keywordCheck, containsKeyword);
+      
+      // Comma check (if applicable)
+      const commaCheck = document.getElementById('check-comma');
+      if (commaCheck.style.display !== 'none') {
+        // If starting with subordinator (like 'although'), must contain a comma
+        const startsWithSub = text.toLowerCase().startsWith(qData.req.toLowerCase());
+        const hasComma = text.includes(',');
+        // Passed if (starts with sub and has comma) OR (doesn't start with sub and doesn't strictly need one depending on pattern)
+        const isCommaCorrect = !startsWithSub || (startsWithSub && hasComma);
+        toggleCheckPill(commaCheck, isCommaCorrect);
+      }
+    }
+
+    function toggleCheckPill(pill, passed) {
+      if (passed) {
+        pill.classList.add('passed');
+        pill.querySelector('span').innerText = '✓';
+      } else {
+        pill.classList.remove('passed');
+        pill.querySelector('span').innerText = '●';
+      }
+    }
+
+    function submitOrNextAct3() {
+      const qIndex = state.act3.index;
+      const qData = ACT3_QUESTIONS[qIndex];
+      const userText = document.getElementById('act3-textarea').value.trim();
+      const submitted = state.act3.submitted[qIndex];
+      
+      if (!submitted) {
+        if (userText.length < 5) {
+          alert("Vui lòng viết đầy đủ câu của bạn trước khi nộp bài!");
+          return;
+        }
+        
+        // Match regex pattern
+        let matched = false;
+        for (let pattern of qData.patterns) {
+          if (pattern.test(userText)) {
+            matched = true;
+            break;
+          }
+        }
+        
+        state.act3.submitted[qIndex] = true;
+        state.act3.results[qIndex] = matched;
+        
+        if (matched) {
+          addXP(100);
+          synth.playSuccess();
+        } else {
+          synth.playError();
+        }
+        
+        updateProgress();
+        updateAct3UI();
+      } else {
+        // Navigate
+        state.act3.index += 1;
+        if (state.act3.index >= ACT3_QUESTIONS.length) {
+          state.act3.index = ACT3_QUESTIONS.length - 1;
+          switchTab('report');
+          return;
+        }
+        updateAct3UI();
+      }
+    }
+
+    function navigateAct3(dir) {
+      state.act3.index += dir;
+      if (state.act3.index < 0) state.act3.index = 0;
+      updateAct3UI();
+    }
+
+    // ================= REPORT & CERTIFICATE CODE =================
+    function updateReportUI() {
+      let act1Correct = 0;
+      ACT1_QUESTIONS.forEach((q, idx) => {
+        if (state.act1.userAnswers[idx] === q.answer) act1Correct++;
+      });
+      
+      let act2Correct = 0;
+      ACT2_QUESTIONS.forEach((q, idx) => {
+        if (state.act2.userAnswers[idx] === q.correct) act2Correct++;
+      });
+      
+      let act3Correct = 0;
+      state.act3.results.forEach(res => {
+        if (res === true) act3Correct++;
+      });
+      
+      const totalCorrect = act1Correct + act2Correct + act3Correct;
+      const maxScore = ACT1_QUESTIONS.length + ACT2_QUESTIONS.length + ACT3_QUESTIONS.length;
+      const accuracy = maxScore > 0 ? Math.round((totalCorrect / maxScore) * 100) : 0;
+      
+      document.getElementById('stats-total-score').innerText = `${totalCorrect}/${maxScore}`;
+      document.getElementById('stats-accuracy').innerText = `${accuracy}%`;
+      
+      let completedCount = 0;
+      if (state.act1.submitted.every(b => b)) completedCount++;
+      if (state.act2.submitted.every(b => b)) completedCount++;
+      if (state.act3.submitted.every(b => b)) completedCount++;
+      document.getElementById('stats-completed').innerText = `${completedCount}/3`;
+
+      // Set customized title/desc based on score
+      const title = document.getElementById('report-title');
+      const desc = document.getElementById('report-description');
+      
+      if (accuracy >= 85) {
+        title.innerText = "🏆 Kiến Trúc Sư Cú Pháp!";
+        desc.innerText = `Tuyệt vời! Bạn đạt độ chính xác lên tới ${accuracy}%. Kỹ năng cấu trúc câu của bạn thuộc hàng điêu luyện.`;
+        synth.playFanfare();
+      } else if (accuracy >= 60) {
+        title.innerText = "🌟 Người Lập Trình Mệnh Đề!";
+        desc.innerText = `Khá tốt! Bạn đạt độ chính xác ${accuracy}%. Hãy xem lại các câu chưa đúng và rèn luyện thêm để trở thành chuyên gia.`;
+        synth.playSuccess();
+      } else {
+        title.innerText = "📚 Học Viên Chăm Chỉ!";
+        desc.innerText = `Độ chính xác hiện tại là ${accuracy}%. Hãy đọc lại thẻ lý thuyết và thử làm lại các bài tập để cải thiện kỹ năng nhé!`;
+      }
+    }
+
+    function generateCertificate() {
+      const name = document.getElementById('student-name').value.trim();
+      if (!name) {
+        alert("Vui lòng điền họ và tên của học sinh để ghi lên chứng chỉ!");
+        return;
+      }
+      
+      document.getElementById('cert-student-name').innerText = name.toUpperCase();
+      
+      // Update date
+      const dateObj = new Date();
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const dateStr = `${monthNames[dateObj.getMonth()]} ${dateObj.getDate()}, ${dateObj.getFullYear()}`;
+      document.getElementById('cert-date').innerText = dateStr;
+
+      // Show certificate modal
+      document.getElementById('cert-modal').classList.add('active');
+    }
+
+    function closeCertModal(e) {
+      if (e === null || e.target === document.getElementById('cert-modal')) {
+        document.getElementById('cert-modal').classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>
